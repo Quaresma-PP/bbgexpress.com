@@ -1653,14 +1653,7 @@
           <p class="eyebrow">Do envio até você</p>
           <h2 class="section-title" id="tracking-title">Onde está sua encomenda?</h2>
           <p class="section-copy">Digite seu código de rastreamento para consultar o status mais recente e o caminho da sua encomenda.</p>
-          <div class="tracking-note">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M12 10v6"></path>
-              <path d="M12 7.2h.01"></path>
-            </svg>
-            
-          </div>
+          
         </div>
 
         <div class="tracking-panel">
@@ -1878,11 +1871,45 @@
   var year=document.getElementById('currentYear'); if(year) year.textContent=new Date().getFullYear();
   function valid(c){return Object.prototype.hasOwnProperty.call(codigos,c);}
   function date(d){return d.toLocaleDateString('pt-BR');}
+  var horarios = {
+    "BBG268188124437X": [724, 483, 856, 634, 885, 897, 1011],
+    "BBG268194725831X": [697, 905, 1010, 497, 1135, 596, 1222],
+    "BBG268183649207X": [427, 922, 624, 455, 909, 649, 406],
+    "BBG268157382946X": [614, 1090, 924, 1144, 471, 1030, 901],
+    "BBG268192846153X": [957, 1184, 1128, 781, 1173, 853, 939],
+    "BBG268174936281X": [512, 819, 696, 1134, 650, 424, 898],
+    "BBG268163827495X": [421, 1072, 947, 556, 621, 1085, 832],
+    "BBG268185729364X": [759, 1057, 508, 949, 814, 732, 451],
+    "BBG268196384721X": [1177, 791, 928, 601, 1241, 587, 1018],
+    "BBG268142857936X": [603, 551, 680, 440, 805, 865, 1191],
+    "BBG268173946825X": [475, 1033, 1226, 1059, 1237, 435, 515],
+    "BBG268159283746X": [1047, 716, 637, 1074, 419, 629, 448],
+    "BBG268184627391X": [862, 665, 833, 393, 1136, 1228, 495],
+    "BBG268197352864X": [420, 777, 971, 1027, 890, 691, 644],
+    "BBG268165839247X": [538, 810, 1240, 726, 570, 674, 1242],
+    "BBG268178294563X": [993, 826, 401, 1012, 1091, 655, 503],
+    "BBG268193746182X": [1049, 893, 815, 804, 730, 1125, 904],
+    "BBG268146382759X": [465, 539, 765, 1166, 366, 1192, 1026],
+    "BBG268182957436X": [408, 1046, 571, 581, 1081, 1035, 612],
+    "BBG268167493825X": [841, 944, 527, 757, 711, 1117, 834],
+    "BBG268195826347X": [1073, 461, 445, 753, 513, 965, 712],
+    "BBG268127483956X": [384, 617, 630, 519, 983, 754, 923],
+    "BBG268129638472X": [787, 1102, 1019, 851, 1146, 714, 565],
+    "BBG268125927381X": [723, 822, 371, 446, 1254, 981, 1037],
+    "BBG268128364795X": [540, 1076, 463, 386, 403, 635, 827],
+    "BBG268124795263X": [850, 494, 761, 360, 821, 1199, 1043],
+    "BBG268137492856X": [1113, 868, 1219, 623, 591, 886, 1252],
+    "BBG268139285647X": [1230, 1251, 1165, 457, 938, 1005, 537],
+    "BBG268135846291X": [661, 480, 1243, 995, 429, 686, 1158],
+    "BBG268138627493X": [744, 672, 702, 1107, 878, 432, 1145],
+    "BBG268134963728X": [554, 1108, 557, 396, 1094, 688, 534]
+  };
   function render(c){
     var start=codigos[c], steps=[[0,'Pedido em preparação'],[1,'Pedido coletado'],[7,'Pedido chegou ao centro logístico'],[9,'Pedido saiu do centro logístico'],[12,'Pedido chegou ao centro de distribuição'],[14,'Pedido conferido e liberado para triagem'],[16,'Pedido em rota de entrega para seu endereço']];
-    var done=steps.filter(function(e){return Date.now()>=new Date(2026,11,start+e[0]).getTime();});
+    steps.forEach(function(e,i){var m=horarios[c][i]; e[2]=new Date(2026,11,start+e[0],Math.floor(m/60),m%60);});
+    var done=steps.filter(function(e){return Date.now()>=e[2].getTime();});
     var status=done.length?done[done.length-1][1]:'Aguardando preparação';
-    result.innerHTML='<h3 class="result-title">Rastreamento do pedido</h3><p class="result-code">Código: <strong>'+c+'</strong></p><div class="tracking-note"><div><strong>Status atual:</strong> '+status+'</div></div><ol class="event-list">'+done.map(function(e){return '<li class="event-item"><div class="event-date">'+date(new Date(2026,11,start+e[0]))+'<br>00:00</div><span class="event-dot demo-check" aria-hidden="true">✓</span><div><p class="event-location">'+e[1]+'</p><p class="event-description">Concluído</p></div></li>';}).join('')+'</ol>';
+    result.innerHTML='<h3 class="result-title">Rastreamento do pedido</h3><p class="result-code">Código: <strong>'+c+'</strong></p><div class="tracking-note"><div><strong>Status atual:</strong> '+status+'<br>'+'</div></div><ol class="event-list">'+done.map(function(e){return '<li class="event-item"><div class="event-date">'+date(e[2])+'<br>'+e[2].toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</div><span class="event-dot demo-check" aria-hidden="true">✓</span><div><p class="event-location">'+e[1]+'</p><p class="event-description">Concluído</p></div></li>';}).join('')+'</ol>';
     error.classList.remove('is-visible'); result.classList.add('is-visible');
   }
   function track(v){
