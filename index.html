@@ -1876,7 +1876,7 @@
   var year=document.getElementById('currentYear'); if(year) year.textContent=new Date().getFullYear();
   function valid(c){return Object.prototype.hasOwnProperty.call(codigos,c);}
   function date(d){return d.toLocaleDateString('pt-BR');}
-  var horarios = {
+ var horarios = {
     "BBG268188124437X": [724, 483, 856, 634, 885, 897, 1011],
     "BBG268194725831X": [697, 905, 1010, 497, 1135, 596, 1222],
     "BBG268183649207X": [427, 922, 624, 455, 909, 649, 406],
@@ -1907,8 +1907,13 @@
     "BBG268139285647X": [1230, 1251, 1165, 457, 938, 1005, 537],
     "BBG268135846291X": [661, 480, 1243, 995, 429, 686, 1158],
     "BBG268138627493X": [744, 672, 702, 1107, 878, 432, 1145],
-    "BBG268134963728X": [554, 1108, 557, 396, 1094, 688, 534]
-  };
+    "BBG268134963728X": [554, 1108, 557, 396, 1094, 688, 534],
+    "BBG268147583926X": [523, 874, 619, 1052, 743, 967, 482],
+    "BBG268149362857X": [681, 1124, 458, 839, 598, 1023, 546],
+    "BBG268145827391X": [794, 563, 917, 1152, 467, 831, 673],
+    "BBG268148693275X": [437, 982, 647, 1203, 769, 584, 913],
+    "BBG268143975628X": [936, 572, 1083, 486, 852, 713, 627]
+};
   function render(c){
     var start=codigos[c], steps=[[0,'Pedido em preparação'],[1,'Pedido coletado'],[7,'Pedido chegou ao centro logístico'],[9,'Pedido saiu do centro logístico'],[12,'Pedido chegou ao centro de distribuição'],[14,'Pedido conferido e liberado para triagem'],[16,'Pedido em rota de entrega para seu endereço']];
     steps.forEach(function(e,i){var m=horarios[c][i]; e[2]=new Date(2026,11,start+e[0],Math.floor(m/60),m%60);});
