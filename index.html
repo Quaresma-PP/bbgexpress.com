@@ -1830,10 +1830,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+ <script>
 (function(){
   "use strict";
- var codigos = {
+  var codigos = {
     "BBG268188124437X": 10,
     "BBG268194725831X": 10,
     "BBG268183649207X": 10,
@@ -1874,14 +1874,19 @@
     "BBG268156391827X": 15,
     "BBG268159728463X": 15,
     "BBG268153684921X": 15,
-    "BBG268157492638X": 15
-};
+    "BBG268157492638X": 15,
+    "BBG268174825936X": 17,
+    "BBG268186392754X": 18
+  };
+
   var form=document.getElementById('trackingForm'), input=document.getElementById('trackingCode'), result=document.getElementById('trackingResult'), error=document.getElementById('trackingError');
   var active='', nav=document.getElementById('main-nav'), menu=document.querySelector('.menu-toggle');
   var year=document.getElementById('currentYear'); if(year) year.textContent=new Date().getFullYear();
+
   function valid(c){return Object.prototype.hasOwnProperty.call(codigos,c);}
   function date(d){return d.toLocaleDateString('pt-BR');}
-var horarios = {
+
+  var horarios = {
     "BBG268188124437X": [724, 483, 856, 634, 885, 897, 1011],
     "BBG268194725831X": [697, 905, 1010, 497, 1135, 596, 1222],
     "BBG268183649207X": [427, 922, 624, 455, 909, 649, 406],
@@ -1922,25 +1927,85 @@ var horarios = {
     "BBG268156391827X": [683, 1127, 459, 837, 593, 1024, 548],
     "BBG268159728463X": [796, 567, 919, 1154, 469, 835, 677],
     "BBG268153684921X": [439, 985, 643, 1205, 773, 589, 915],
-    "BBG268157492638X": [934, 574, 1087, 489, 854, 717, 632]
-};
+    "BBG268157492638X": [934, 574, 1087, 489, 854, 717, 632],
+    "BBG268174825936X": [487, 835, 623, 1092, 756, 943, 512],
+    "BBG268186392754X": [692, 1048, 573, 927, 481, 1136, 817]
+  };
+
   function render(c){
     var start=codigos[c], steps=[[0,'Pedido em preparação'],[1,'Pedido coletado'],[7,'Pedido chegou ao centro logístico'],[9,'Pedido saiu do centro logístico'],[12,'Pedido chegou ao centro de distribuição'],[14,'Pedido conferido e liberado para triagem'],[16,'Pedido em rota de entrega para seu endereço']];
-    steps.forEach(function(e,i){var m=horarios[c][i]; e[2]=new Date(2026,11,start+e[0],Math.floor(m/60),m%60);});
-    var done=steps.filter(function(e){return Date.now()>=e[2].getTime();});
+
+    steps.forEach(function(e,i){
+      var m=horarios[c][i];
+      e[2]=new Date(2026,11,start+e[0],Math.floor(m/60),m%60);
+    });
+
+    var done=steps.filter(function(e){
+      return Date.now()>=e[2].getTime();
+    });
+
     var status=done.length?done[done.length-1][1]:'Aguardando preparação';
-    result.innerHTML='<h3 class="result-title">Rastreamento do pedido</h3><p class="result-code">Código: <strong>'+c+'</strong></p><div class="tracking-note"><div><strong>Status atual:</strong> '+status+'<br>'+'</div></div><ol class="event-list">'+done.map(function(e){return '<li class="event-item"><div class="event-date">'+date(e[2])+((start===14 || start===15)?'':'<br>'+e[2].toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))+'</div><span class="event-dot demo-check" aria-hidden="true">✓</span><div><p class="event-location">'+e[1]+'</p><p class="event-description">Concluído</p></div></li>';}).join('')+'</ol>';
-    error.classList.remove('is-visible'); result.classList.add('is-visible');
+
+    result.innerHTML='<h3 class="result-title">Rastreamento do pedido</h3><p>Simulação acadêmica — Dados fictícios</p><p class="result-code">Código: <strong>'+c+'</strong></p><div class="tracking-note"><div><strong>Status atual:</strong> '+status+'<br>'+'</div></div><ol class="event-list">'+done.map(function(e){return '<li class="event-item"><div class="event-date">'+date(e[2])+((start===14 || start===15)?'':'<br>'+e[2].toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))+'</div><span class="event-dot demo-check" aria-hidden="true">✓</span><div><p class="event-location">'+e[1]+'</p><p class="event-description">Concluído</p></div></li>';}).join('')+'</ol>';
+
+    error.classList.remove('is-visible');
+    result.classList.add('is-visible');
   }
+
   function track(v){
-    var c=(v||'').trim().toUpperCase().replace(/\s+/g,''); input.value=c; active='';
-    if(valid(c)){active=c;render(c);}else{result.classList.remove('is-visible');result.innerHTML='';error.textContent=c?'Código de rastreio não encontrado.':'Digite seu código de rastreio.';error.classList.add('is-visible');}
-    try{var u=new URL(location.href); ['codigo','rastrear','tracking'].forEach(function(k){u.searchParams.delete(k);});if(active)u.searchParams.set('codigo',active);history.replaceState(null,'',u.href);}catch(e){}
+    var c=(v||'').trim().toUpperCase().replace(/\s+/g,'');
+    input.value=c;
+    active='';
+
+    if(valid(c)){
+      active=c;
+      render(c);
+    }else{
+      result.classList.remove('is-visible');
+      result.innerHTML='';
+      error.textContent=c?'Código de rastreio não encontrado.':'Digite seu código de rastreio.';
+      error.classList.add('is-visible');
+    }
+
+    try{
+      var u=new URL(location.href);
+      ['codigo','rastrear','tracking'].forEach(function(k){
+        u.searchParams.delete(k);
+      });
+      if(active)u.searchParams.set('codigo',active);
+      history.replaceState(null,'',u.href);
+    }catch(e){}
   }
-  form.addEventListener('submit',function(e){e.preventDefault();track(input.value);});
-  if(menu&&nav){menu.addEventListener('click',function(){var open=nav.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));document.body.classList.toggle('menu-open',open);});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');});});}
-  setInterval(function(){if(active)render(active);},30000);
-  var q=new URLSearchParams(location.search), initial=q.get('codigo')||q.get('rastrear')||q.get('tracking');if(initial)track(initial);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    track(input.value);
+  });
+
+  if(menu&&nav){
+    menu.addEventListener('click',function(){
+      var open=nav.classList.toggle('is-open');
+      menu.setAttribute('aria-expanded',String(open));
+      document.body.classList.toggle('menu-open',open);
+    });
+
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        nav.classList.remove('is-open');
+        menu.setAttribute('aria-expanded','false');
+        document.body.classList.remove('menu-open');
+      });
+    });
+  }
+
+  setInterval(function(){
+    if(active)render(active);
+  },30000);
+
+  var q=new URLSearchParams(location.search),
+      initial=q.get('codigo')||q.get('rastrear')||q.get('tracking');
+
+  if(initial)track(initial);
 })();
 </script>
 </body>
