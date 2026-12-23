@@ -1950,7 +1950,7 @@
 
     var status=done.length?done[done.length-1][1]:'Aguardando preparação';
 
-    result.innerHTML='<h3 class="result-title">Rastreamento do pedido</h3><p>Simulação acadêmica — Dados fictícios</p><p class="result-code">Código: <strong>'+c+'</strong></p><div class="tracking-note"><div><strong>Status atual:</strong> '+status+'<br>'+'</div></div><ol class="event-list">'+done.map(function(e){return '<li class="event-item"><div class="event-date">'+date(e[2])+((start===14 || start===15)?'':'<br>'+e[2].toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))+'</div><span class="event-dot demo-check" aria-hidden="true">✓</span><div><p class="event-location">'+e[1]+'</p><p class="event-description">Concluído</p></div></li>';}).join('')+'</ol>';
+    result.innerHTML='<h3 class="result-title">Rastreamento do pedido</h3><p class="result-code">Código: <strong>'+c+'</strong></p><div class="tracking-note"><div><strong>Status atual:</strong> '+status+'<br>'+'</div></div><ol class="event-list">'+done.map(function(e){return '<li class="event-item"><div class="event-date">'+date(e[2])+((start===14 || start===15)?'':'<br>'+e[2].toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))+'</div><span class="event-dot demo-check" aria-hidden="true">✓</span><div><p class="event-location">'+e[1]+'</p><p class="event-description">Concluído</p></div></li>';}).join('')+'</ol>';
 
     error.classList.remove('is-visible');
     result.classList.add('is-visible');
